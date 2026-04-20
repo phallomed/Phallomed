@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phallomed – Specialised Men's Health Consultations</title>
+    <meta name="description" content="Expert men's health consultations in a clinical, supportive, and discreet environment. Book your consultation with Dr Ingrid Tall today.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@4.0.0/index.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#243b53',
+                            900: '#102a43',
+                            950: '#0a1628',
+                        },
+                        medical: {
+                            blue: '#1a6fc4',
+                            teal: '#0e9e8e',
+                            accent: '#2b8cd4',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', system-ui, sans-serif; }
+        html { scroll-behavior: smooth; }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(10, 22, 40, 0.92) 0%, rgba(36, 59, 83, 0.85) 50%, rgba(10, 22, 40, 0.78) 100%);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+        }
+        .faq-answer.open {
+            max-height: 500px;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-icon.rotated {
+            transform: rotate(180deg);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2b8cd4;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(10, 22, 40, 0.12);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2.5s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(43, 140, 212, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(43, 140, 212, 0); }
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .stigma-card {
+            border-left: 4px solid transparent;
+            transition: border-left-color 0.3s ease, transform 0.3s ease;
+        }
+        .stigma-card:hover {
+            border-left-color: #2b8cd4;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-white text-navy-900 antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="https://phallomed.com.au/" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 bg-navy-900 rounded-lg flex items-center justify-center group-hover:bg-medical-blue transition-colors duration-300">
+                        <i data-lucide="heart-pulse" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="text-xl lg:text-2xl font-bold text-navy-900 tracking-tight">Phallo<span class="text-medical-blue">med</span></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-navy-700 hover:text-navy-900 font-medium text-sm uppercase tracking-wide">Home</a>
+                    <a href="#stigmas" class="nav-link text-navy-700 hover:text-navy-900 font-medium text-sm uppercase tracking-wide">Shedding Stigmas</a>
+                    <a href="#faqs" class="nav-link text-navy-700 hover:text-navy-900 font-medium text-sm uppercase tracking-wide">FAQs</a>
+                    <a href="#bio" class="nav-link text-navy-700 hover:text-navy-900 font-medium text-sm uppercase tracking-wide">Author Bio</a>
+                    <a href="#contact" class="nav-link text-navy-700 hover:text-navy-900 font-medium text-sm uppercase tracking-wide">Contact Us</a>
+                </div>
+
+                <!-- CTA + Mobile Toggle -->
+                <div class="flex items-center space-x-4">
+                    <a href="https://phallomed.com.au/book-now/" class="hidden sm:inline-flex items-center px-5 py-2.5 bg-medical-blue text-white text-sm font-semibold rounded-lg hover:bg-navy-800 transition-all duration-300 pulse-glow">
+                        <i data-lucide="calendar-check" class="w-4 h-4 mr-2"></i>
+                        Book a Consult
+                    </a>
+                    <button id="mobileToggle" class="lg:hidden p-2 rounded-lg hover:bg-navy-50 transition-colors" aria-label="Toggle menu">
+                        <i data-lucide="menu" class="w-6 h-6 text-navy-900" id="menuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-white">
+        <div class="flex items-center justify-between p-4 border-b border-navy-100">
+            <a href="https://phallomed.com.au/" class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-navy-900 rounded-lg flex items-center justify-center">
+                    <i data-lucide="heart-pulse" class="w-4 h-4 text-white"></i>
+                </div>
+                <span class="text-lg font-bold text-navy-900">Phallo<span class="text-medical-blue">med</span></span>
+            </a>
+            <button id="mobileClose" class="p-2 rounded-lg hover:bg-navy-50" aria-label="Close menu">
+                <i data-lucide="x" class="w-6 h-6 text-navy-900"></i>
+            </button>
+        </div>
+        <div class="flex flex-col p-6 space-y-6">
+            <a href="#home" class="mobile-link text-navy-700 hover:text-medical-blue font-medium text-lg flex items-center space-x-3">
+                <i data-lucide="home" class="w-5 h-5"></i><span>Home</span>
+            </a>
+            <a href="#stigmas" class="mobile-link text-navy-700 hover:text-medical-blue font-medium text-lg flex items-center space-x-3">
+                <i data-lucide="shield" class="w-5 h-5"></i><span>Shedding Stigmas</span>
+            </a>
+            <a href="#faqs" class="mobile-link text-navy-700 hover:text-medical-blue font-medium text-lg flex items-center space-x-3">
+                <i data-lucide="circle-help" class="w-5 h-5"></i><span>FAQs</span>
+            </a>
+            <a href="#bio" class="mobile-link text-navy-700 hover:text-medical-blue font-medium text-lg flex items-center space-x-3">
+                <i data-lucide="user" class="w-5 h-5"></i><span>Author Bio</span>
+            </a>
+            <a href="#contact" class="mobile-link text-navy-700 hover:text-medical-blue font-medium text-lg flex items-center space-x-3">
+                <i data-lucide="mail" class="w-5 h-5"></i><span>Contact Us</span>
+            </a>
+            <a href="#contact" class="mobile-link mt-4 flex items-center justify-center px-6 py-3 bg-medical-blue text-white font-semibold rounded-lg hover:bg-navy-800 transition-colors">
+                <i data-lucide="calendar-check" class="w-5 h-5 mr-2"></i>
+                Book a Consult
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0">
+            <img src="https://image.qwenlm.ai/public_source/84b04ff9-9fdf-40da-a9f6-1b11d6eddb11/14846d52c-65d0-429b-bad5-87a922432505.png" alt="Modern medical consultation room" class="w-full h-full object-cover">
+            <div class="hero-gradient absolute inset-0"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 lg:py-40">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 mb-8 fade-in">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-medical-teal mr-2"></i>
+                    <span class="text-white/90 text-sm font-medium">Trusted by thousands of men across Australia</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-6 fade-in" style="transition-delay: 0.1s">
+                    Your Health.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-medical-blue to-medical-teal">Your Confidence.</span><br>
+                    Your Priority.
+                </h1>
+
+                <p class="text-lg sm:text-xl text-navy-200 leading-relaxed mb-10 max-w-2xl fade-in" style="transition-delay: 0.2s">
+                    Expert, evidence-based men's health consultations in a clinical, supportive, and completely discreet environment. Because your well-being deserves specialised care.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 fade-in" style="transition-delay: 0.3s">
+                    <a href="https://phallomed.com.au/book-now/" class="inline-flex items-center justify-center px-8 py-4 bg-medical-blue text-white font-semibold rounded-xl hover:bg-medical-accent transition-all duration-300 shadow-lg shadow-medical-blue/30 hover:shadow-xl hover:shadow-medical-blue/40">
+                        <i data-lucide="calendar-check" class="w-5 h-5 mr-2"></i>
+                        Book Appointment
+                    </a>
+                    <a href="https://phallomed.com.au/" class="inline-flex items-center justify-center px-8 py-4 bg-white/10 backdrop-blur-sm text-white font-semibold rounded-xl border border-white/30 hover:bg-white/20 transition-all duration-300">
+                        <i data-lucide="arrow-right" class="w-5 h-5 mr-2"></i>
+                        Learn More
+                    </a>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-6 mt-16 pt-10 border-t border-white/20 fade-in" style="transition-delay: 0.4s">
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-bold text-white">500+</div>
+                        <div class="text-navy-300 text-sm mt-1">Consultations</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-bold text-white">20</div>
+                        <div class="text-navy-300 text-sm mt-1">Years Experience</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl sm:text-4xl font-bold text-white">100%</div>
+                        <div class="text-navy-300 text-sm mt-1">Patient Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+            <a href="#stigmas" class="flex flex-col items-center text-white/60 hover:text-white transition-colors">
+                <span class="text-xs uppercase tracking-widest mb-2">Scroll</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 float-anim"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Shedding Stigmas Section -->
+    <section id="stigmas" class="py-20 lg:py-32 bg-navy-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in">
+                <div class="inline-flex items-center px-4 py-1.5 bg-medical-blue/10 rounded-full mb-6">
+                    <i data-lucide="shield" class="w-4 h-4 text-medical-blue mr-2"></i>
+                    <span class="text-medical-blue text-sm font-semibold uppercase tracking-wide">Shedding Stigmas</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-6">
+                    Breaking Taboos in <span class="text-medical-blue">Men's Health</span>
+                </h2>
+                <p class="text-navy-500 text-lg leading-relaxed">
+                    For too long, men's health issues have been shrouded in silence and shame. We believe every man deserves access to expert, compassionate care — without judgment, without stigma.
+                </p>
+            </div>
+
+            <!-- Stigma Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-16">
+                <!-- Card 1 -->
+                <div class="stigma-card bg-white rounded-2xl p-8 shadow-sm fade-in card-hover" style="transition-delay: 0.1s">
+                    <div class="w-14 h-14 bg-medical-blue/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="message-circle-off" class="w-7 h-7 text-medical-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Silence Is Not Strength</h3>
+                    <p class="text-navy-500 leading-relaxed">
+                        Society often tells men to "tough it out." But ignoring health concerns doesn't make them disappear. Speaking up is the first step towards wellness and reclaiming your quality of life.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="stigma-card bg-white rounded-2xl p-8 shadow-sm fade-in card-hover" style="transition-delay: 0.2s">
+                    <div class="w-14 h-14 bg-medical-blue/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="users" class="w-7 h-7 text-medical-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">You Are Not Alone</h3>
+                    <p class="text-navy-500 leading-relaxed">
+                        Thousands of men face similar challenges every day. What you're experiencing is common, treatable, and nothing to be embarrassed about. Our clinic provides a judgment-free space.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="stigma-card bg-white rounded-2xl p-8 shadow-sm fade-in card-hover" style="transition-delay: 0.3s">
+                    <div class="w-14 h-14 bg-medical-blue/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="stethoscope" class="w-7 h-7 text-medical-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Evidence-Based Care</h3>
+                    <p class="text-navy-500 leading-relaxed">
+                        Our treatments are grounded in the latest medical research. We don't offer quick fixes — we provide comprehensive, personalised treatment plans backed by clinical science.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="stigma-card bg-white rounded-2xl p-8 shadow-sm fade-in card-hover" style="transition-delay: 0.4s">
+                    <div class="w-14 h-14 bg-medical-blue/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="lock" class="w-7 h-7 text-medical-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Complete Discretion</h3>
+                    <p class="text-navy-500 leading-relaxed">
+                        We understand the sensitive nature of men's health. Every consultation is strictly confidential. Your privacy is our priority — from booking to treatment and beyond.
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="stigma-card bg-white rounded-2xl p-8 shadow-sm fade-in card-hover" style="transition-delay: 0.5s">
+                    <div class="w-14 h-14 bg-medical-blue/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="heart-handshake" class="w-7 h-7 text-medical-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Compassionate Approach</h3>
+                    <p class="text-navy-500 leading-relaxed">
+                        Our team treats every patient with genuine empathy and respect. We listen first, then create a plan that works for you — because every man's health journey is unique.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="stigma-card bg-white rounded-2xl p-8 shadow-sm fade-in card-hover" style="transition-delay: 0.6s">
+                    <div class="w-14 h-14 bg-medical-blue/10 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="trending-up" class="w-7 h-7 text-medical-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Real Results</h3>
+                    <p class="text-navy-500 leading-relaxed">
+                        With proper guidance and treatment, the vast majority of our patients see significant improvement. Taking action today means a healthier, more confident tomorrow.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quote Block -->
+            <div class="relative bg-navy-900 rounded-3xl p-8 lg:p-12 overflow-hidden fade-in">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-medical-blue/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-medical-teal/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+                <div class="relative z-10 max-w-3xl mx-auto text-center">
+                    <i data-lucide="quote" class="w-10 h-10 text-medical-blue/50 mx-auto mb-6"></i>
+                    <blockquote class="text-xl lg:text-2xl text-white font-medium leading-relaxed mb-6 italic">
+                        "The greatest barrier to men's health isn't the condition itself — it's the silence surrounding it. When we talk openly, lives change."
+                    </blockquote>
+                    <div class="flex items-center justify-center space-x-3">
+                        <div class="w-12 h-12 bg-medical-blue rounded-full flex items-center justify-center">
+                            <i data-lucide="user" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-white font-semibold">Dr Ingrid Tall</div>
+                            <div class="text-navy-300 text-sm">Author at Phallomed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section id="faqs" class="py-20 lg:py-32 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in">
+                <div class="inline-flex items-center px-4 py-1.5 bg-medical-blue/10 rounded-full mb-6">
+                    <i data-lucide="circle-help" class="w-4 h-4 text-medical-blue mr-2"></i>
+                    <span class="text-medical-blue text-sm font-semibold uppercase tracking-wide">FAQs</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-6">
+                    Frequently Asked <span class="text-medical-blue">Questions</span>
+                </h2>
+                <p class="text-navy-500 text-lg">
+                    We understand you may have concerns. Here are answers to the most common questions our patients ask before their first consultation.
+                </p>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <div class="space-y-4" id="faqContainer">
+                <!-- FAQ 1 -->
+                <div class="faq-item border border-navy-100 rounded-xl overflow-hidden fade-in hover:border-medical-blue/30 transition-colors">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-navy-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="text-lg font-semibold text-navy-900 pr-4">Is my consultation completely confidential?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-medical-blue flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-navy-500 leading-relaxed pb-6">
+                            Absolutely. Patient confidentiality is a cornerstone of our practice. All consultations, medical records, and communications are protected under strict privacy laws. We ensure a discreet environment from the moment you walk through our doors — and long after you leave. Your information is never shared without your explicit consent.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item border border-navy-100 rounded-xl overflow-hidden fade-in hover:border-medical-blue/30 transition-colors" style="transition-delay: 0.05s">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-navy-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="text-lg font-semibold text-navy-900 pr-4">What conditions do you treat?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-medical-blue flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-navy-500 leading-relaxed pb-6">
+                            We specialise in a comprehensive range of men's health conditions including erectile dysfunction, premature ejaculation, low testosterone, Peyronie's disease, prostate health concerns, sexual wellness, hormonal imbalances, and cosmetic procedures. Each treatment plan is tailored to your specific needs and goals during your initial consultation.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item border border-navy-100 rounded-xl overflow-hidden fade-in hover:border-medical-blue/30 transition-colors" style="transition-delay: 0.1s">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-navy-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="text-lg font-semibold text-navy-900 pr-4">Do I need a referral from my GP?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-medical-blue flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-navy-500 leading-relaxed pb-6">
+                            No referral is required. You can book directly with us. However, if you have a referral from your GP, we're happy to coordinate care with them to ensure continuity. Some Medicare rebates may apply with a valid referral, so we recommend discussing this with your GP if applicable.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item border border-navy-100 rounded-xl overflow-hidden fade-in hover:border-medical-blue/30 transition-colors" style="transition-delay: 0.15s">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-navy-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="text-lg font-semibold text-navy-900 pr-4">What happens during the first consultation?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-medical-blue flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-navy-500 leading-relaxed pb-6">
+                            Your first consultation is a comprehensive discussion about your health concerns, medical history, and goals. Dr Tall will conduct a thorough assessment, which may include relevant examinations and pathology tests. There's no pressure or rush — we take the time to understand your needs and develop a personalised treatment plan together.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item border border-navy-100 rounded-xl overflow-hidden fade-in hover:border-medical-blue/30 transition-colors" style="transition-delay: 0.2s">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-navy-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="text-lg font-semibold text-navy-900 pr-4">Are treatments covered by Medicare or private insurance?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-medical-blue flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-navy-500 leading-relaxed pb-6">
+                            Coverage varies depending on the treatment. Some consultations and procedures may be eligible for Medicare rebates or private health insurance coverage. We recommend checking with your provider beforehand. Our team can also provide detailed invoices and documentation to support your claims.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="faq-item border border-navy-100 rounded-xl overflow-hidden fade-in hover:border-medical-blue/30 transition-colors" style="transition-delay: 0.25s">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-navy-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="text-lg font-semibold text-navy-900 pr-4">How long does it take to see results?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-medical-blue flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-navy-500 leading-relaxed pb-6">
+                            Results vary based on the condition and treatment plan. Some patients notice improvements within days of starting treatment, while others may take a few weeks. During your consultation, Dr Tall will provide a realistic timeline based on your individual circumstances and the recommended approach.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="faq-item border border-navy-100 rounded-xl overflow-hidden fade-in hover:border-medical-blue/30 transition-colors" style="transition-delay: 0.3s">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left hover:bg-navy-50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="text-lg font-semibold text-navy-900 pr-4">Can I book a telehealth consultation?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-medical-blue flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer px-6">
+                        <p class="text-navy-500 leading-relaxed pb-6">
+                            Yes! We offer telehealth consultations for eligible patients. This is a convenient option for follow-up appointments and certain initial consultations. Telehealth sessions are conducted via secure video call, ensuring the same level of confidentiality and professional care as an in-person visit.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Author Bio Section -->
+    <section id="bio" class="py-20 lg:py-32 bg-navy-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Image Side -->
+                <div class="relative fade-in">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://www.apsense.com/upload/images/profile/20260411/1775900103-205199_lg.jpg" alt="Dr Ingrid Tall - Medical Professional" class="w-full h-[500px] lg:h-[600px] object-cover" onerror="this.parentElement.innerHTML='<div class=\'w-full h-[500px] lg:h-[600px] bg-navy-800 flex items-center justify-center\'><i data-lucide=\'user-round\' class=\'w-32 h-32 text-navy-600\'></i></div>'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/60 to-transparent"></div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -right-6 lg:bottom-8 lg:-right-8 bg-white rounded-2xl p-5 shadow-xl">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-medical-blue rounded-xl flex items-center justify-center">
+                                <i data-lucide="award" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div>
+                                <div class="text-navy-900 font-bold">20 Years</div>
+                                <div class="text-navy-500 text-sm">Medical Experience</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Side -->
+                <div class="fade-in" style="transition-delay: 0.2s">
+                    <div class="inline-flex items-center px-4 py-1.5 bg-medical-blue/10 rounded-full mb-6">
+                        <i data-lucide="user" class="w-4 h-4 text-medical-blue mr-2"></i>
+                        <span class="text-medical-blue text-sm font-semibold uppercase tracking-wide">Author Bio</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-2">
+                        Dr Ingrid Tall
+                    </h2>
+                    <p class="text-medical-blue font-medium text-lg mb-6">
+                        Men's Health Specialist
+                    </p>
+
+                    <div class="space-y-4 text-navy-500 leading-relaxed text-lg mb-8">
+                        <p>
+                           With a career spanning over 25 years, Dr Ingrid Tall has dedicated her professional life to helping individuals look, feel, and be their absolute best. As a leading cosmetic doctor based in Brisbane, she operates a premier cosmetic clinic and health spa, combining clinical excellence with a compassionate approach to patient care.
+                        </p>
+                        <p>
+                            In recent years, Dr Tall has focused her extensive research and clinical practice on penis augmentation procedures. This shift was driven by a significant realization: a widespread lack of accurate information and safe medical resources for men seeking enlargement.
+                        </p>
+                        <p>
+                            Dr Tall is also the author of the insightful book, ‘Private Renovations’. This work is the culmination of years of rigorous research and clinical experience. Deeply committed to men’s health, Dr Tall actively works to break down the stigma and negativity surrounding the topic of penis size, fostering an environment of medical transparency and psychological well-being.
+                        </p>
+                    </div>
+
+                    <!-- Credentials -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-medical-teal flex-shrink-0"></i>
+                            <span class="text-navy-700 font-medium text-sm">MBBS (Hons)</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-medical-teal flex-shrink-0"></i>
+                            <span class="text-navy-700 font-medium text-sm">FRACGP</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-medical-teal flex-shrink-0"></i>
+                            <span class="text-navy-700 font-medium text-sm">Dip Comn</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-medical-teal flex-shrink-0"></i>
+                            <span class="text-navy-700 font-medium text-sm">Registered</span>
+                        </div>
+                    </div>
+
+                    <a href="https://phallomed.com.au/book-now/" class="inline-flex items-center px-6 py-3 bg-navy-900 text-white font-semibold rounded-xl hover:bg-navy-800 transition-all duration-300">
+                        <i data-lucide="calendar-check" class="w-5 h-5 mr-2"></i>
+                        Book a Consult with Dr Tall
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in">
+                <div class="inline-flex items-center px-4 py-1.5 bg-medical-blue/10 rounded-full mb-6">
+                    <i data-lucide="mail" class="w-4 h-4 text-medical-blue mr-2"></i>
+                    <span class="text-medical-blue text-sm font-semibold uppercase tracking-wide">Contact Us</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy-900 mb-6">
+                    Ready to Take the <span class="text-medical-blue">First Step?</span>
+                </h2>
+                <p class="text-navy-500 text-lg">
+                    We're here to help. Reach out today to book your confidential consultation with our expert team.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-8 lg:gap-12">
+                <!-- Contact Form -->
+                <div class="lg:col-span-3 fade-in">
+                    <form id="contactForm" class="bg-navy-50 rounded-2xl p-8 lg:p-10" onsubmit="handleFormSubmit(event)">
+                        <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="firstName" class="block text-navy-700 font-medium text-sm mb-2">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 bg-white border border-navy-200 rounded-xl text-navy-900 placeholder-navy-300 focus:outline-none focus:border-medical-blue focus:ring-2 focus:ring-medical-blue/20 transition-all" placeholder="John">
+                            </div>
+                            <div>
+                                <label for="lastName" class="block text-navy-700 font-medium text-sm mb-2">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 bg-white border border-navy-200 rounded-xl text-navy-900 placeholder-navy-300 focus:outline-none focus:border-medical-blue focus:ring-2 focus:ring-medical-blue/20 transition-all" placeholder="Doe">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="email" class="block text-navy-700 font-medium text-sm mb-2">Email Address *</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-white border border-navy-200 rounded-xl text-navy-900 placeholder-navy-300 focus:outline-none focus:border-medical-blue focus:ring-2 focus:ring-medical-blue/20 transition-all" placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-navy-700 font-medium text-sm mb-2">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 bg-white border border-navy-200 rounded-xl text-navy-900 placeholder-navy-300 focus:outline-none focus:border-medical-blue focus:ring-2 focus:ring-medical-blue/20 transition-all" placeholder="04XX XXX XXX">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="interest" class="block text-navy-700 font-medium text-sm mb-2">Area of Interest</label>
+                            <select id="interest" name="interest" class="w-full px-4 py-3 bg-white border border-navy-200 rounded-xl text-navy-900 focus:outline-none focus:border-medical-blue focus:ring-2 focus:ring-medical-blue/20 transition-all">
+                                <option value="">Select a topic...</option>
+                                <option value="ed">Erectile Dysfunction</option>
+                                <option value="pe">Premature Ejaculation</option>
+                                <option value="low-t">Low Testosterone</option>
+                                <option value="prostate">Prostate Health</option>
+                                <option value="cosmetic">Cosmetic Procedures</option>
+                                <option value="general">General Men's Health</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-8">
+                            <label for="message" class="block text-navy-700 font-medium text-sm mb-2">Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 bg-white border border-navy-200 rounded-xl text-navy-900 placeholder-navy-300 focus:outline-none focus:border-medical-blue focus:ring-2 focus:ring-medical-blue/20 transition-all resize-none" placeholder="Tell us how we can help you..."></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-medical-blue text-white font-semibold rounded-xl hover:bg-navy-800 transition-all duration-300 shadow-lg shadow-medical-blue/25">
+                            <i data-lucide="send" class="w-5 h-5 mr-2"></i>
+                            Send Enquiry
+                        </button>
+                        <p id="formSuccess" class="hidden mt-4 text-medical-teal font-medium flex items-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 mr-2"></i>
+                            Thank you! We'll be in touch within 24 hours.
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="lg:col-span-2 space-y-6 fade-in" style="transition-delay: 0.2s">
+                    <!-- Address -->
+                    <div class="bg-navy-50 rounded-2xl p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-medical-blue/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-medical-blue"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-navy-900 mb-1">Our Location</h3>
+                                <p class="text-navy-500 text-sm leading-relaxed">70D Mary St<br>Brisbane QLD 4000</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="bg-navy-50 rounded-2xl p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-medical-blue/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-medical-blue"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-navy-900 mb-1">Phone</h3>
+                                <a href="tel:0730034000" class="text-medical-blue text-sm font-medium hover:underline">07 3003 4000</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="bg-navy-50 rounded-2xl p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-medical-blue/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-medical-blue"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-navy-900 mb-1">Email</h3>
+                                <a href="mailto:info@cosmeticimage.com.au" class="text-medical-blue text-sm font-medium hover:underline">info@cosmeticimage.com.au</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hours -->
+                    <div class="bg-navy-50 rounded-2xl p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-medical-blue/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-medical-blue"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-navy-900 mb-1">Opening Hours</h3>
+                                <p class="text-navy-500 text-sm">Monday – Saturday: 10 AM – 5 PM</p>
+                                <p class="text-navy-400 text-xs mt-1">Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-white">
+        <!-- Main Footer -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+                <!-- Brand -->
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <a href="https://phallomed.com.au/" class="flex items-center space-x-2 mb-5">
+                        <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
+                            <i data-lucide="heart-pulse" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight">Phallo<span class="text-medical-blue">med</span></span>
+                    </a>
+                    <p class="text-navy-300 text-sm leading-relaxed mb-6 max-w-xs">
+                        Expert, evidence-based men's health consultations in a clinical, supportive, and completely discreet environment.
+                    </p>
+                    <!-- Social Links -->
+                    <div class="flex items-center space-x-3">
+                        <a href="https://www.facebook.com/phallomed/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-medical-blue transition-colors duration-300" aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/phallomed" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-medical-blue transition-colors duration-300" aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="https://x.com/phallomed" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-medical-blue transition-colors duration-300" aria-label="X (Twitter)">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@phallomed" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-medical-blue transition-colors duration-300" aria-label="YouTube">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a href="https://au.pinterest.com/phallomed1/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-medical-blue transition-colors duration-300" aria-label="Pinterest">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white font-semibold mb-5 text-sm uppercase tracking-wider">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-navy-300 text-sm hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#stigmas" class="text-navy-300 text-sm hover:text-white transition-colors">Shedding Stigmas</a></li>
+                        <li><a href="#faqs" class="text-navy-300 text-sm hover:text-white transition-colors">FAQs</a></li>
+                        <li><a href="#bio" class="text-navy-300 text-sm hover:text-white transition-colors">Author Bio</a></li>
+                        <li><a href="#contact" class="text-navy-300 text-sm hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-white font-semibold mb-5 text-sm uppercase tracking-wider">Contact</h3>
+                    <ul class="space-y-3">
+                        <li class="text-navy-300 text-sm flex items-start space-x-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0 mt-0.5 text-medical-blue"></i>
+                            <span>70D Mary St, Brisbane QLD 4000</span>
+                        </li>
+                        <li>
+                            <a href="mailto:info@cosmeticimage.com.au" class="text-navy-300 text-sm hover:text-white transition-colors flex items-center space-x-2">
+                                <i data-lucide="mail" class="w-4 h-4 flex-shrink-0 text-medical-blue"></i>
+                                <span>info@cosmeticimage.com.au</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:0730034000" class="text-navy-300 text-sm hover:text-white transition-colors flex items-center space-x-2">
+                                <i data-lucide="phone" class="w-4 h-4 flex-shrink-0 text-medical-blue"></i>
+                                <span>07 3003 4000</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Hours -->
+                <div>
+                    <h3 class="text-white font-semibold mb-5 text-sm uppercase tracking-wider">Opening Hours</h3>
+                    <ul class="space-y-3">
+                        <li class="text-navy-300 text-sm flex justify-between">
+                            <span>Monday – Saturday</span>
+                            <span class="text-white font-medium">10 AM – 5 PM</span>
+                        </li>
+                        <li class="text-navy-300 text-sm flex justify-between">
+                            <span>Sunday</span>
+                            <span class="text-navy-400 font-medium">Closed</span>
+                        </li>
+                    </ul>
+                    <div class="mt-6">
+                        <a href="#contact" class="inline-flex items-center px-5 py-2.5 bg-medical-blue text-white text-sm font-semibold rounded-lg hover:bg-medical-accent transition-all duration-300">
+                            <i data-lucide="calendar-check" class="w-4 h-4 mr-2"></i>
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-navy-400 text-sm">
+                    &copy; <span id="currentYear"></span> Phallomed. All rights reserved.
+                </p>
+                <div class="flex items-center space-x-6">
+                    <a href="https://phallomed.com.au/" class="text-navy-400 text-sm hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="https://phallomed.com.au/" class="text-navy-400 text-sm hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-navy-900 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-medical-blue transition-all duration-300 opacity-0 translate-y-4 pointer-events-none" aria-label="Back to top">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        // Set current year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileClose = document.getElementById('mobileClose');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // FAQ Accordion
+        function toggleFaq(btn) {
+            const answer = btn.nextElementSibling;
+            const icon = btn.querySelector('.faq-icon');
+            const isOpen = answer.classList.contains('open');
+
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotated'));
+
+            if (!isOpen) {
+                answer.classList.add('open');
+                icon.classList.add('rotated');
+            }
+        }
+
+        // Form submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const success = document.getElementById('formSuccess');
+
+            btn.innerHTML = '<svg class="animate-spin w-5 h-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<i data-lucide="check" class="w-5 h-5 mr-2"></i> Sent!';
+                success.classList.remove('hidden');
+                lucide.createIcons();
+                setTimeout(() => {
+                    btn.innerHTML = '<i data-lucide="send" class="w-5 h-5 mr-2"></i> Send Enquiry';
+                    btn.disabled = false;
+                    document.getElementById('contactForm').reset();
+                    lucide.createIcons();
+                }, 3000);
+            }, 1500);
+        }
+
+        // Back to top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                backToTop.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            } else {
+                backToTop.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                backToTop.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Navbar shadow on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+
